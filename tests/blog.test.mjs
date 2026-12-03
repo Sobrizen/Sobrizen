@@ -91,9 +91,12 @@ test('without JavaScript, forms stay disabled and cannot send personal fields th
     w.close();
   }
 });
-test('all twenty-four articles are crawlable without JS, uniquely identified and internally linked',()=>{
+test('all public blog articles are crawlable without JS and reachable from the index',()=>{
   const {files}=planPublic(),pages=[...files.keys()].filter(name=>name.startsWith('blog/')&&name.endsWith('.html'));
-  assert.equal(pages.length,24);
+  const index=new JSDOM(files.get('blog.html').toString());
+  const indexedPages=[...index.window.document.querySelectorAll('a.article-row')].map(a=>a.getAttribute('href').slice(1)+'.html');
+  assert.deepEqual(indexedPages.sort(),[...pages].sort());
+  index.window.close();
   const titles=new Set(),descriptions=new Set(),sitemap=files.get('sitemap.xml').toString();
   for(const name of ['blog.html',...pages]){
     const source=files.get(name).toString(),d=new JSDOM(source).window.document;

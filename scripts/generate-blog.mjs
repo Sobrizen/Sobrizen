@@ -4,6 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {targetedContent} from './blog-targeted-content.mjs';
 import {expansionContent} from './blog-expansion-20261124.mjs';
+import {decemberThirdContent} from './blog-2026-12-03.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
 const blogUpdated='2026-11-24';
@@ -132,6 +133,9 @@ articles.push(...additional.articles);
 const expansion=expansionContent({link});
 Object.assign(sources,expansion.sources);
 articles.push(...expansion.articles);
+const decemberThird = decemberThirdContent({link});
+Object.assign(sources, decemberThird.sources);
+articles.push(...decemberThird.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -152,6 +156,18 @@ const updatedRelated={
   'refuser-alcool-soiree-sans-se-justifier':['aperitif-sans-alcool-recettes-faciles','noel-sans-alcool','conduire-lendemain-soiree-alcool']
 };
 for(const article of articles)if(updatedRelated[article.slug]){article.related=updatedRelated[article.slug];article.modified=blogUpdated;}
+const decemberRelated = {
+  'noel-sans-alcool': ['nouvel-an-sans-alcool-reveillon', 'alcool-cuisson-vin-chaud-flambage', 'refuser-alcool-soiree-sans-se-justifier'],
+  'dry-january-2027-calendrier': ['apres-dry-january-fevrier', 'nouvel-an-sans-alcool-reveillon', 'calendrier-sans-alcool-a-imprimer'],
+  'biere-sans-alcool-zero-etiquette': ['vin-petillant-desalcoolise-etiquette', 'kombucha-contient-alcool', 'aperitif-sans-alcool-recettes-faciles'],
+  'journal-consommation-alcool-pdf': ['alcoometre-test-consommation-semaine', 'reperes-alcool-2-verres-10-semaine', 'premier-rendez-vous-csapa-alcool'],
+  'gueule-de-bois-lendemain': ['trou-noir-alcool-blackout-soiree', 'anxiete-lendemain-alcool-hangxiety', 'alcool-boisson-energisante-cafeine'],
+};
+for (const article of articles) {
+  if (!decemberRelated[article.slug]) continue;
+  article.related = decemberRelated[article.slug];
+  article.modified = '2026-12-03';
+}
 
 function head(title,description,path,type='article',dates={}){
   const datePublished=dates.published||published,dateModified=dates.modified||datePublished;
@@ -181,7 +197,9 @@ function renderIndex(){
 mkdirSync(resolve(root,'blog'),{recursive:true});
 writeFileSync(resolve(root,'blog.html'),renderIndex());
 for(const [i,article] of articles.entries())writeFileSync(resolve(root,`blog/${article.slug}.html`),renderArticle(article,i));
-const paths=[{path:'/blog',modified:blogUpdated},...articles.map(a=>({path:url(a.slug),modified:a.modified||a.published||published}))];
+const articlePaths = articles.map(a => ({path: url(a.slug), modified: a.modified || a.published || published}));
+const indexModified = articlePaths.map(a => a.modified).sort().at(-1);
+const paths = [{path: '/blog', modified: indexModified}, ...articlePaths];
 const sitemapPath=resolve(root,'sitemap.xml');
 let sitemap=readFileSync(sitemapPath,'utf8').replace(/\s*<url><loc>https:\/\/www\.sobrizen\.com\/blog(?:<|\/)[\s\S]*?<\/url>/gu,'');
 sitemap=sitemap.replace('</urlset>',paths.map(({path,modified})=>`  <url><loc>${origin+path}</loc><lastmod>${modified}</lastmod></url>`).join('\n')+'\n</urlset>');
