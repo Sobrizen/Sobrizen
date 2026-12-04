@@ -16,6 +16,10 @@ export const PUBLIC_ASSETS=Object.freeze(["auth-feedback.mjs","auth-feedback.css
 "blog/alcool-cuisson-vin-chaud-flambage.html","blog/gueule-de-bois-lendemain.html","blog/conduire-lendemain-soiree-alcool.html","blog/apres-dry-january-fevrier.html",
 "blog/nouvel-an-sans-alcool-reveillon.html","blog/vin-petillant-desalcoolise-etiquette.html","blog/alcool-rechauffe-froid-hiver.html",
 "blog/reperes-alcool-2-verres-10-semaine.html","blog/alcoometre-test-consommation-semaine.html","blog/premier-rendez-vous-csapa-alcool.html",
-"blog/parler-proche-qui-boit-alcool.html","blog/trou-noir-alcool-blackout-soiree.html","blog/alcool-boisson-energisante-cafeine.html","blog/kombucha-contient-alcool.html"
+"blog/parler-proche-qui-boit-alcool.html","blog/trou-noir-alcool-blackout-soiree.html","blog/alcool-boisson-energisante-cafeine.html","blog/kombucha-contient-alcool.html",
+"blog/vin-chaud-sans-alcool-recette.html","blog/punch-sans-alcool-20-personnes.html","blog/pot-entreprise-sans-alcool.html",
+"blog/alcool-grossesse-fetes.html","blog/alcool-medicaments-notice-pharmacien.html","blog/alcool-apres-sport-recuperation.html",
+"blog/sucre-boissons-sans-alcool-etiquette.html","blog/alcool-tension-arterielle-hypertension.html",
+"blog/groupe-parole-proches-alcool-al-anon.html","blog/alcool-ronflements-apnee-sommeil.html"
 ]);
 

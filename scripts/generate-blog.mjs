@@ -5,6 +5,7 @@ import {resolve} from 'node:path';
 import {targetedContent} from './blog-targeted-content.mjs';
 import {expansionContent} from './blog-expansion-20261124.mjs';
 import {decemberThirdContent} from './blog-2026-12-03.mjs';
+import {decemberFourthContent} from './blog-2026-12-04.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
 const blogUpdated='2026-11-24';
@@ -136,6 +137,9 @@ articles.push(...expansion.articles);
 const decemberThird = decemberThirdContent({link});
 Object.assign(sources, decemberThird.sources);
 articles.push(...decemberThird.articles);
+const decemberFourth = decemberFourthContent({link});
+Object.assign(sources, decemberFourth.sources);
+articles.push(...decemberFourth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -167,6 +171,20 @@ for (const article of articles) {
   if (!decemberRelated[article.slug]) continue;
   article.related = decemberRelated[article.slug];
   article.modified = '2026-12-03';
+}
+const decemberFourthRelated = {
+  'alcool-cuisson-vin-chaud-flambage': ['vin-chaud-sans-alcool-recette', 'alcool-grossesse-fetes', 'noel-sans-alcool'],
+  'aperitif-sans-alcool-recettes-faciles': ['punch-sans-alcool-20-personnes', 'pot-entreprise-sans-alcool', 'noel-sans-alcool'],
+  'alcool-sommeil-reveils-nocturnes': ['alcool-ronflements-apnee-sommeil', 'fatigue-apres-arret-alcool', 'alcool-apres-sport-recuperation'],
+  'calories-alcool-biere-vin-cocktails': ['sucre-boissons-sans-alcool-etiquette', 'calcul-verres-standard-alcool', 'calcul-economies-arret-alcool'],
+  'parler-proche-qui-boit-alcool': ['groupe-parole-proches-alcool-al-anon', 'premier-rendez-vous-csapa-alcool', 'envie-de-boire-alcool-plan-soutien'],
+  'reperes-alcool-2-verres-10-semaine': ['alcool-tension-arterielle-hypertension', 'alcoometre-test-consommation-semaine', 'calcul-verres-standard-alcool'],
+  'alcool-boisson-energisante-cafeine': ['alcool-medicaments-notice-pharmacien', 'conduire-lendemain-soiree-alcool', 'nouvel-an-sans-alcool-reveillon'],
+};
+for (const article of articles) {
+  if (!decemberFourthRelated[article.slug]) continue;
+  article.related = decemberFourthRelated[article.slug];
+  article.modified = '2026-12-04';
 }
 
 function head(title,description,path,type='article',dates={}){
