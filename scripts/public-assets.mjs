@@ -20,6 +20,10 @@ export const PUBLIC_ASSETS=Object.freeze(["auth-feedback.mjs","auth-feedback.css
 "blog/vin-chaud-sans-alcool-recette.html","blog/punch-sans-alcool-20-personnes.html","blog/pot-entreprise-sans-alcool.html",
 "blog/alcool-grossesse-fetes.html","blog/alcool-medicaments-notice-pharmacien.html","blog/alcool-apres-sport-recuperation.html",
 "blog/sucre-boissons-sans-alcool-etiquette.html","blog/alcool-tension-arterielle-hypertension.html",
-"blog/groupe-parole-proches-alcool-al-anon.html","blog/alcool-ronflements-apnee-sommeil.html"
+"blog/groupe-parole-proches-alcool-al-anon.html","blog/alcool-ronflements-apnee-sommeil.html",
+"blog/tiramisu-sans-alcool-sans-oeufs-crus.html","blog/remplacer-vin-rouge-sauce-sans-alcool.html","blog/bitters-cocktail-sans-alcool-etiquette.html",
+"blog/alcool-allaitement-fetes.html","blog/alcool-diabete-hypoglycemie-repas-fetes.html","blog/alcool-migraine-journal-declencheurs.html",
+"blog/alcool-reflux-remontees-acides-apres-repas.html","blog/gamma-gt-alcool-bilan-hepatique.html",
+"blog/palpitations-apres-alcool-soiree.html","blog/alcool-info-service-numero-appel-anonyme.html"
 ]);
 

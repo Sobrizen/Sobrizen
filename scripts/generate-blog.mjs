@@ -6,6 +6,7 @@ import {targetedContent} from './blog-targeted-content.mjs';
 import {expansionContent} from './blog-expansion-20261124.mjs';
 import {decemberThirdContent} from './blog-2026-12-03.mjs';
 import {decemberFourthContent} from './blog-2026-12-04.mjs';
+import {decemberFifthContent} from './blog-2026-12-05.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
 const blogUpdated='2026-11-24';
@@ -140,6 +141,9 @@ articles.push(...decemberThird.articles);
 const decemberFourth = decemberFourthContent({link});
 Object.assign(sources, decemberFourth.sources);
 articles.push(...decemberFourth.articles);
+const decemberFifth = decemberFifthContent({link});
+Object.assign(sources, decemberFifth.sources);
+articles.push(...decemberFifth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -185,6 +189,23 @@ for (const article of articles) {
   if (!decemberFourthRelated[article.slug]) continue;
   article.related = decemberFourthRelated[article.slug];
   article.modified = '2026-12-04';
+}
+const decemberFifthRelated = {
+  'noel-sans-alcool': ['tiramisu-sans-alcool-sans-oeufs-crus', 'remplacer-vin-rouge-sauce-sans-alcool', 'nouvel-an-sans-alcool-reveillon'],
+  'alcool-cuisson-vin-chaud-flambage': ['remplacer-vin-rouge-sauce-sans-alcool', 'vin-chaud-sans-alcool-recette', 'alcool-grossesse-fetes'],
+  'aperitif-sans-alcool-recettes-faciles': ['bitters-cocktail-sans-alcool-etiquette', 'punch-sans-alcool-20-personnes', 'pot-entreprise-sans-alcool'],
+  'alcool-grossesse-fetes': ['alcool-allaitement-fetes', 'tiramisu-sans-alcool-sans-oeufs-crus', 'alcool-cuisson-vin-chaud-flambage'],
+  'sucre-boissons-sans-alcool-etiquette': ['alcool-diabete-hypoglycemie-repas-fetes', 'punch-sans-alcool-20-personnes', 'calories-alcool-biere-vin-cocktails'],
+  'gueule-de-bois-lendemain': ['alcool-migraine-journal-declencheurs', 'trou-noir-alcool-blackout-soiree', 'anxiete-lendemain-alcool-hangxiety'],
+  'alcool-sommeil-reveils-nocturnes': ['alcool-ronflements-apnee-sommeil', 'alcool-reflux-remontees-acides-apres-repas', 'fatigue-apres-arret-alcool'],
+  'alcoometre-test-consommation-semaine': ['gamma-gt-alcool-bilan-hepatique', 'reperes-alcool-2-verres-10-semaine', 'journal-consommation-alcool-pdf'],
+  'alcool-tension-arterielle-hypertension': ['palpitations-apres-alcool-soiree', 'alcool-medicaments-notice-pharmacien', 'reperes-alcool-2-verres-10-semaine'],
+  'premier-rendez-vous-csapa-alcool': ['alcool-info-service-numero-appel-anonyme', 'groupe-parole-proches-alcool-al-anon', 'parler-proche-qui-boit-alcool'],
+};
+for (const article of articles) {
+  if (!decemberFifthRelated[article.slug]) continue;
+  article.related = decemberFifthRelated[article.slug];
+  article.modified = '2026-12-05';
 }
 
 function head(title,description,path,type='article',dates={}){
