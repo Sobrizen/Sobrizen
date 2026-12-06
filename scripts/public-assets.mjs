@@ -24,6 +24,9 @@ export const PUBLIC_ASSETS=Object.freeze(["auth-feedback.mjs","auth-feedback.css
 "blog/tiramisu-sans-alcool-sans-oeufs-crus.html","blog/remplacer-vin-rouge-sauce-sans-alcool.html","blog/bitters-cocktail-sans-alcool-etiquette.html",
 "blog/alcool-allaitement-fetes.html","blog/alcool-diabete-hypoglycemie-repas-fetes.html","blog/alcool-migraine-journal-declencheurs.html",
 "blog/alcool-reflux-remontees-acides-apres-repas.html","blog/gamma-gt-alcool-bilan-hepatique.html",
-"blog/palpitations-apres-alcool-soiree.html","blog/alcool-info-service-numero-appel-anonyme.html"
+"blog/palpitations-apres-alcool-soiree.html","blog/alcool-info-service-numero-appel-anonyme.html",
+"blog/spritz-sans-alcool-orange-the.html","blog/plateau-fromages-boissons-sans-alcool.html","blog/sirop-imbibage-buche-sans-alcool.html",
+"blog/sam-conducteur-designe-retour-reveillon.html","blog/ado-premiere-soiree-alcool-parents.html","blog/alcool-goutte-acide-urique-biere-sans-alcool.html",
+"blog/alcool-cancer-risque-reperes.html","blog/alcool-rosacee-rougeurs-visage.html","blog/alcool-triglycerides-bilan-lipidique.html","blog/alcool-menopause-bouffees-chaleur.html"
 ]);
 

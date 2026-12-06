@@ -7,6 +7,7 @@ import {expansionContent} from './blog-expansion-20261124.mjs';
 import {decemberThirdContent} from './blog-2026-12-03.mjs';
 import {decemberFourthContent} from './blog-2026-12-04.mjs';
 import {decemberFifthContent} from './blog-2026-12-05.mjs';
+import {decemberSixthContent} from './blog-2026-12-06.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
 const blogUpdated='2026-11-24';
@@ -144,6 +145,9 @@ articles.push(...decemberFourth.articles);
 const decemberFifth = decemberFifthContent({link});
 Object.assign(sources, decemberFifth.sources);
 articles.push(...decemberFifth.articles);
+const decemberSixth = decemberSixthContent({link});
+Object.assign(sources, decemberSixth.sources);
+articles.push(...decemberSixth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -206,6 +210,21 @@ for (const article of articles) {
   if (!decemberFifthRelated[article.slug]) continue;
   article.related = decemberFifthRelated[article.slug];
   article.modified = '2026-12-05';
+}
+const decemberSixthRelated = {
+  'bitters-cocktail-sans-alcool-etiquette': ['spritz-sans-alcool-orange-the', 'vin-petillant-desalcoolise-etiquette', 'aperitif-sans-alcool-recettes-faciles'],
+  'noel-sans-alcool': ['plateau-fromages-boissons-sans-alcool', 'sirop-imbibage-buche-sans-alcool', 'tiramisu-sans-alcool-sans-oeufs-crus'],
+  'nouvel-an-sans-alcool-reveillon': ['sam-conducteur-designe-retour-reveillon', 'punch-sans-alcool-20-personnes', 'refuser-alcool-soiree-sans-se-justifier'],
+  'alcool-info-service-numero-appel-anonyme': ['ado-premiere-soiree-alcool-parents', 'premier-rendez-vous-csapa-alcool', 'groupe-parole-proches-alcool-al-anon'],
+  'biere-sans-alcool-zero-etiquette': ['alcool-goutte-acide-urique-biere-sans-alcool', 'vin-petillant-desalcoolise-etiquette', 'kombucha-contient-alcool'],
+  'reperes-alcool-2-verres-10-semaine': ['alcool-cancer-risque-reperes', 'alcool-tension-arterielle-hypertension', 'alcoometre-test-consommation-semaine'],
+  'gamma-gt-alcool-bilan-hepatique': ['alcool-triglycerides-bilan-lipidique', 'alcool-cancer-risque-reperes', 'journal-consommation-alcool-pdf'],
+  'alcool-sommeil-reveils-nocturnes': ['alcool-menopause-bouffees-chaleur', 'alcool-ronflements-apnee-sommeil', 'alcool-reflux-remontees-acides-apres-repas'],
+};
+for (const article of articles) {
+  if (!decemberSixthRelated[article.slug]) continue;
+  article.related = decemberSixthRelated[article.slug];
+  article.modified = '2026-12-06';
 }
 
 function head(title,description,path,type='article',dates={}){
