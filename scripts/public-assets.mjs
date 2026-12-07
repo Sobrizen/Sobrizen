@@ -27,6 +27,9 @@ export const PUBLIC_ASSETS=Object.freeze(["auth-feedback.mjs","auth-feedback.css
 "blog/palpitations-apres-alcool-soiree.html","blog/alcool-info-service-numero-appel-anonyme.html",
 "blog/spritz-sans-alcool-orange-the.html","blog/plateau-fromages-boissons-sans-alcool.html","blog/sirop-imbibage-buche-sans-alcool.html",
 "blog/sam-conducteur-designe-retour-reveillon.html","blog/ado-premiere-soiree-alcool-parents.html","blog/alcool-goutte-acide-urique-biere-sans-alcool.html",
-"blog/alcool-cancer-risque-reperes.html","blog/alcool-rosacee-rougeurs-visage.html","blog/alcool-triglycerides-bilan-lipidique.html","blog/alcool-menopause-bouffees-chaleur.html"
+"blog/alcool-cancer-risque-reperes.html","blog/alcool-rosacee-rougeurs-visage.html","blog/alcool-triglycerides-bilan-lipidique.html","blog/alcool-menopause-bouffees-chaleur.html",
+"blog/kir-sans-alcool-sirop-cassis.html","blog/sangria-sans-alcool-hiver-grenade.html","blog/fondue-fromage-sans-vin-bouillon.html",
+"blog/ethylotest-jetable-electronique-difference.html","blog/collegue-semble-ivre-travail-que-faire.html","blog/alcool-pancreatite-aigue-douleur-abdominale.html",
+"blog/alcool-osteoporose-os-fractures.html","blog/alcool-fertilite-masculine-projet-enfant.html","blog/alcool-humeur-depression-en-parler.html","blog/alcool-avant-operation-consultation-anesthesie.html"
 ]);
 

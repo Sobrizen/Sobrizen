@@ -8,6 +8,7 @@ import {decemberThirdContent} from './blog-2026-12-03.mjs';
 import {decemberFourthContent} from './blog-2026-12-04.mjs';
 import {decemberFifthContent} from './blog-2026-12-05.mjs';
 import {decemberSixthContent} from './blog-2026-12-06.mjs';
+import {decemberSeventhContent} from './blog-2026-12-07.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
 const blogUpdated='2026-11-24';
@@ -148,6 +149,9 @@ articles.push(...decemberFifth.articles);
 const decemberSixth = decemberSixthContent({link});
 Object.assign(sources, decemberSixth.sources);
 articles.push(...decemberSixth.articles);
+const decemberSeventh = decemberSeventhContent({link});
+Object.assign(sources, decemberSeventh.sources);
+articles.push(...decemberSeventh.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -225,6 +229,22 @@ for (const article of articles) {
   if (!decemberSixthRelated[article.slug]) continue;
   article.related = decemberSixthRelated[article.slug];
   article.modified = '2026-12-06';
+}
+const decemberSeventhRelated = {
+  'punch-sans-alcool-20-personnes': ['sangria-sans-alcool-hiver-grenade', 'kir-sans-alcool-sirop-cassis', 'pot-entreprise-sans-alcool'],
+  'plateau-fromages-boissons-sans-alcool': ['fondue-fromage-sans-vin-bouillon', 'spritz-sans-alcool-orange-the', 'noel-sans-alcool'],
+  'conduire-lendemain-soiree-alcool': ['ethylotest-jetable-electronique-difference', 'sam-conducteur-designe-retour-reveillon', 'nouvel-an-sans-alcool-reveillon'],
+  'pot-entreprise-sans-alcool': ['collegue-semble-ivre-travail-que-faire', 'punch-sans-alcool-20-personnes', 'refuser-alcool-soiree-sans-se-justifier'],
+  'alcool-reflux-remontees-acides-apres-repas': ['alcool-pancreatite-aigue-douleur-abdominale', 'alcool-medicaments-notice-pharmacien', 'journal-consommation-alcool-pdf'],
+  'alcool-menopause-bouffees-chaleur': ['alcool-osteoporose-os-fractures', 'alcool-rosacee-rougeurs-visage', 'alcool-sommeil-reveils-nocturnes'],
+  'alcool-grossesse-fetes': ['alcool-fertilite-masculine-projet-enfant', 'alcool-allaitement-fetes', 'tiramisu-sans-alcool-sans-oeufs-crus'],
+  'anxiete-lendemain-alcool-hangxiety': ['alcool-humeur-depression-en-parler', 'alcool-sommeil-reveils-nocturnes', 'gueule-de-bois-lendemain'],
+  'alcool-medicaments-notice-pharmacien': ['alcool-avant-operation-consultation-anesthesie', 'alcool-boisson-energisante-cafeine', 'calcul-verres-standard-alcool'],
+};
+for (const article of articles) {
+  if (!decemberSeventhRelated[article.slug]) continue;
+  article.related = decemberSeventhRelated[article.slug];
+  article.modified = '2026-12-07';
 }
 
 function head(title,description,path,type='article',dates={}){
