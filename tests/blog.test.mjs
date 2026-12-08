@@ -5,6 +5,7 @@ import {JSDOM} from 'jsdom';
 import {civilDate,elapsedDays,savings,monthGrid,calendarTotals,standardDrinks} from '../blog/tools-core.mjs';
 import {mountTools} from '../blog/tools.mjs';
 import {planPublic} from '../scripts/build.mjs';
+import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE} from '../scripts/public-assets.mjs';
 
 const root=new URL('../',import.meta.url);
 const html=name=>readFileSync(new URL(name,root),'utf8');
@@ -93,13 +94,13 @@ test('without JavaScript, forms stay disabled and cannot send personal fields th
 });
 test('all public blog articles are crawlable without JS and reachable from the index',()=>{
   const {files}=planPublic(),pages=[...files.keys()].filter(name=>name.startsWith('blog/')&&name.endsWith('.html'));
-  const index=new JSDOM(files.get('blog.html').toString());
-  const indexedPages=[...index.window.document.querySelectorAll('a.article-row')].map(a=>a.getAttribute('href').slice(1)+'.html');
-  assert.deepEqual(indexedPages.sort(),[...pages].sort());
-  index.window.close();
+  const isArchive=name=>/^blog\/archives(?:-\d+)?\.html$/u.test(name);
+  const articlePages=pages.filter(name=>!isArchive(name));
+  const listings=new Map(),articleDates=new Map();
+  const linkedFiles=(d,selector)=>[...d.querySelectorAll(selector)].map(a=>a.getAttribute('href').slice(1)+'.html');
   const titles=new Set(),descriptions=new Set(),sitemap=files.get('sitemap.xml').toString();
   for(const name of ['blog.html',...pages]){
-    const source=files.get(name).toString(),d=new JSDOM(source).window.document;
+    const source=files.get(name).toString(),{window}=new JSDOM(source),d=window.document;
     const title=d.title,description=d.querySelector('meta[name=description]').content,canonical=d.querySelector('link[rel=canonical]').href;
     assert.equal(d.querySelectorAll('h1').length,1,name);
     assert.ok(!titles.has(title),name);titles.add(title);
@@ -111,7 +112,14 @@ test('all public blog articles are crawlable without JS and reachable from the i
     assert.equal(d.querySelectorAll('script:not([src="/blog/tools.mjs"])').length,0,name);
     assert.equal(d.querySelectorAll('script:not([src])').length,0,name);
     assert.equal(d.querySelectorAll('link[rel=manifest]').length,0,name);
-    if(name!=='blog.html'){
+    if(name==='blog.html'||isArchive(name)){
+      assert.equal(d.querySelectorAll('script').length,0,name);
+      const entries=linkedFiles(d,'a.article-row, a[data-archive-article]');
+      const archives=linkedFiles(d,'a[href^="/blog/archives"]').filter(isArchive);
+      const maxEntries=name==='blog.html'?BLOG_RECENT_COUNT:BLOG_ARCHIVE_PAGE_SIZE;
+      assert.ok(entries.length>0&&entries.length<=maxEntries,name);
+      listings.set(name,{entries,archives});
+    }else{
       assert.ok(d.querySelector('[itemtype="https://schema.org/BlogPosting"]'),name);
       assert.equal(d.querySelector('[itemprop=author] [itemprop=name]').textContent,'Rédaction Sobrizen');
       assert.ok(d.querySelectorAll('.article-body h2').length>=6,name);
@@ -122,8 +130,24 @@ test('all public blog articles are crawlable without JS and reachable from the i
       assert.equal(d.querySelector('meta[property="article:published_time"]').content,published,name);
       if(name==='blog/calendrier-sans-alcool-a-imprimer.html')assert.equal(published,'2026-11-18');
       if(name==='blog/fatigue-apres-arret-alcool.html')assert.equal(published,'2026-11-24');
+      articleDates.set(name,published);
     }
+    window.close();
   }
+  const visited=new Set(),reachable=[];
+  const queue=['blog.html'];
+  for(const name of queue){
+    if(visited.has(name))continue;
+    visited.add(name);
+    const listing=listings.get(name);
+    assert.ok(listing,name+' is a public listing');
+    reachable.push(...listing.entries);
+    queue.push(...listing.archives);
+  }
+  assert.equal(visited.size,listings.size);
+  assert.deepEqual([...reachable].sort(),articlePages.sort());
+  const chronologicalDates=reachable.map(name=>articleDates.get(name));
+  assert.deepEqual(chronologicalDates,[...chronologicalDates].sort().reverse());
   assert.ok(files.get('blog/blog.css').length<20000);
   assert.ok(files.get('blog/tools.mjs').length+files.get('blog/tools-core.mjs').length<20000);
   assert.ok(files.get('blog/calendrier-sans-alcool-vierge.pdf').subarray(0,5).equals(Buffer.from('%PDF-')));
