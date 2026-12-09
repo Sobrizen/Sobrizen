@@ -10,6 +10,7 @@ import {decemberFifthContent} from './blog-2026-12-05.mjs';
 import {decemberSixthContent} from './blog-2026-12-06.mjs';
 import {decemberSeventhContent} from './blog-2026-12-07.mjs';
 import {decemberEighthContent} from './blog-2026-12-08.mjs';
+import {decemberNinthContent} from './blog-2026-12-09.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -157,6 +158,9 @@ articles.push(...decemberSeventh.articles);
 const decemberEighth = decemberEighthContent({link});
 Object.assign(sources, decemberEighth.sources);
 articles.push(...decemberEighth.articles);
+const decemberNinth = decemberNinthContent({link});
+Object.assign(sources, decemberNinth.sources);
+articles.push(...decemberNinth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -265,6 +269,23 @@ for (const article of articles) {
   if (!decemberEighthRelated[article.slug]) continue;
   article.related = decemberEighthRelated[article.slug];
   article.modified = '2026-12-08';
+}
+const decemberNinthRelated = {
+  'poires-pochees-sans-vin-epices': ['galette-des-rois-sans-rhum-frangipane', 'tiramisu-sans-alcool-sans-oeufs-crus', 'sirop-imbibage-buche-sans-alcool'],
+  'remplacer-vin-rouge-sauce-sans-alcool': ['sauce-poivre-vert-sans-cognac', 'fondue-fromage-sans-vin-bouillon', 'alcool-cuisson-vin-chaud-flambage'],
+  'vin-chaud-sans-alcool-recette': ['irish-coffee-sans-alcool', 'sangria-sans-alcool-hiver-grenade', 'sirop-gingembre-maison-sans-alcool'],
+  'punch-sans-alcool-20-personnes': ['vin-honneur-sans-alcool-mariage', 'pot-entreprise-sans-alcool', 'sangria-sans-alcool-hiver-grenade'],
+  'dry-january-2027-calendrier': ['sober-curious-definition-sobriete-curieuse', 'apres-dry-january-fevrier', 'calendrier-sans-alcool-a-imprimer'],
+  'refuser-alcool-soiree-sans-se-justifier': ['annoncer-arret-alcool-entourage', 'refuser-cadeau-bouteille-alcool', 'envie-de-boire-alcool-plan-soutien'],
+  'gueule-de-bois-lendemain': ['alcool-bouche-seche-lendemain', 'conduire-lendemain-soiree-alcool', 'trou-noir-alcool-blackout-soiree'],
+  'alcool-rosacee-rougeurs-visage': ['alcool-psoriasis-poussees', 'alcool-menopause-bouffees-chaleur', 'journal-consommation-alcool-pdf'],
+  'gamma-gt-alcool-bilan-hepatique': ['alcool-steatose-hepatique-echographie', 'alcool-triglycerides-bilan-lipidique', 'alcoometre-test-consommation-semaine'],
+  'alcool-medicaments-notice-pharmacien': ['alcool-apres-extraction-dents-sagesse', 'alcool-avant-operation-consultation-anesthesie', 'calcul-verres-standard-alcool'],
+};
+for (const article of articles) {
+  if (!decemberNinthRelated[article.slug]) continue;
+  article.related = decemberNinthRelated[article.slug];
+  article.modified = '2026-12-09';
 }
 
 function head(title,description,path,type='article',dates={}){

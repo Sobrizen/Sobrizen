@@ -41,7 +41,10 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-osteoporose-os-fractures.html","blog/alcool-fertilite-masculine-projet-enfant.html","blog/alcool-humeur-depression-en-parler.html","blog/alcool-avant-operation-consultation-anesthesie.html",
 "blog/huitres-boissons-sans-alcool.html","blog/poires-pochees-sans-vin-epices.html","blog/sirop-gingembre-maison-sans-alcool.html",
 "blog/refuser-cadeau-bouteille-alcool.html","blog/premiere-reunion-alcooliques-anonymes.html","blog/alcool-avant-apres-don-sang.html",
-"blog/alcool-fourmillements-pieds-neuropathie.html","blog/alcool-memoire-quotidien-troubles-cognitifs.html","blog/alcool-immunite-infections.html","blog/alcool-tabac-soiree-envie-fumer.html"
+"blog/alcool-fourmillements-pieds-neuropathie.html","blog/alcool-memoire-quotidien-troubles-cognitifs.html","blog/alcool-immunite-infections.html","blog/alcool-tabac-soiree-envie-fumer.html",
+"blog/galette-des-rois-sans-rhum-frangipane.html","blog/sauce-poivre-vert-sans-cognac.html","blog/irish-coffee-sans-alcool.html","blog/vin-honneur-sans-alcool-mariage.html",
+"blog/sober-curious-definition-sobriete-curieuse.html","blog/annoncer-arret-alcool-entourage.html","blog/alcool-bouche-seche-lendemain.html",
+"blog/alcool-psoriasis-poussees.html","blog/alcool-steatose-hepatique-echographie.html","blog/alcool-apres-extraction-dents-sagesse.html"
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
