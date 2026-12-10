@@ -11,6 +11,7 @@ import {decemberSixthContent} from './blog-2026-12-06.mjs';
 import {decemberSeventhContent} from './blog-2026-12-07.mjs';
 import {decemberEighthContent} from './blog-2026-12-08.mjs';
 import {decemberNinthContent} from './blog-2026-12-09.mjs';
+import {decemberTenthContent} from './blog-2026-12-10.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -161,6 +162,9 @@ articles.push(...decemberEighth.articles);
 const decemberNinth = decemberNinthContent({link});
 Object.assign(sources, decemberNinth.sources);
 articles.push(...decemberNinth.articles);
+const decemberTenth = decemberTenthContent({link});
+Object.assign(sources, decemberTenth.sources);
+articles.push(...decemberTenth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -286,6 +290,23 @@ for (const article of articles) {
   if (!decemberNinthRelated[article.slug]) continue;
   article.related = decemberNinthRelated[article.slug];
   article.modified = '2026-12-09';
+}
+const decemberTenthRelated = {
+  'sirop-imbibage-buche-sans-alcool': ['baba-sans-rhum-sirop-orange', 'galette-des-rois-sans-rhum-frangipane', 'poires-pochees-sans-vin-epices'],
+  'nouvel-an-sans-alcool-reveillon': ['soupe-champenoise-sans-alcool', 'sam-conducteur-designe-retour-reveillon', 'refuser-alcool-soiree-sans-se-justifier'],
+  'sauce-poivre-vert-sans-cognac': ['carbonnade-flamande-sans-biere', 'remplacer-vin-rouge-sauce-sans-alcool', 'fondue-fromage-sans-vin-bouillon'],
+  'alcool-cuisson-vin-chaud-flambage': ['vinaigre-alcool-traces-etiquette', 'remplacer-vin-rouge-sauce-sans-alcool', 'vin-chaud-sans-alcool-recette'],
+  'alcoometre-test-consommation-semaine': ['parler-alcool-medecin-generaliste', 'reperes-alcool-2-verres-10-semaine', 'journal-consommation-alcool-pdf'],
+  'noel-sans-alcool': ['noel-seul-soir-sans-alcool', 'huitres-boissons-sans-alcool', 'refuser-cadeau-bouteille-alcool'],
+  'gueule-de-bois-lendemain': ['alcool-diarrhee-lendemain-soiree', 'alcool-bouche-seche-lendemain', 'conduire-lendemain-soiree-alcool'],
+  'gamma-gt-alcool-bilan-hepatique': ['alcool-vgm-eleve-prise-de-sang', 'alcool-steatose-hepatique-echographie', 'alcool-triglycerides-bilan-lipidique'],
+  'alcool-medicaments-notice-pharmacien': ['alcool-somnifere-deja-pris', 'alcool-epilepsie-crise-soiree', 'alcool-apres-extraction-dents-sagesse'],
+  'alcool-sommeil-reveils-nocturnes': ['alcool-somnifere-deja-pris', 'alcool-ronflements-apnee-sommeil', 'ne-plus-boire-alcool-le-soir'],
+};
+for (const article of articles) {
+  if (!decemberTenthRelated[article.slug]) continue;
+  article.related = decemberTenthRelated[article.slug];
+  article.modified = '2026-12-10';
 }
 
 function head(title,description,path,type='article',dates={}){

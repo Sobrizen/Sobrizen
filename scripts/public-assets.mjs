@@ -44,7 +44,10 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-fourmillements-pieds-neuropathie.html","blog/alcool-memoire-quotidien-troubles-cognitifs.html","blog/alcool-immunite-infections.html","blog/alcool-tabac-soiree-envie-fumer.html",
 "blog/galette-des-rois-sans-rhum-frangipane.html","blog/sauce-poivre-vert-sans-cognac.html","blog/irish-coffee-sans-alcool.html","blog/vin-honneur-sans-alcool-mariage.html",
 "blog/sober-curious-definition-sobriete-curieuse.html","blog/annoncer-arret-alcool-entourage.html","blog/alcool-bouche-seche-lendemain.html",
-"blog/alcool-psoriasis-poussees.html","blog/alcool-steatose-hepatique-echographie.html","blog/alcool-apres-extraction-dents-sagesse.html"
+"blog/alcool-psoriasis-poussees.html","blog/alcool-steatose-hepatique-echographie.html","blog/alcool-apres-extraction-dents-sagesse.html",
+"blog/baba-sans-rhum-sirop-orange.html","blog/soupe-champenoise-sans-alcool.html","blog/carbonnade-flamande-sans-biere.html","blog/vinaigre-alcool-traces-etiquette.html",
+"blog/parler-alcool-medecin-generaliste.html","blog/noel-seul-soir-sans-alcool.html","blog/alcool-diarrhee-lendemain-soiree.html",
+"blog/alcool-vgm-eleve-prise-de-sang.html","blog/alcool-epilepsie-crise-soiree.html","blog/alcool-somnifere-deja-pris.html"
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
