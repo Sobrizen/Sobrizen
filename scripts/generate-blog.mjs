@@ -12,6 +12,7 @@ import {decemberSeventhContent} from './blog-2026-12-07.mjs';
 import {decemberEighthContent} from './blog-2026-12-08.mjs';
 import {decemberNinthContent} from './blog-2026-12-09.mjs';
 import {decemberTenthContent} from './blog-2026-12-10.mjs';
+import {decemberFifteenthContent} from './blog-2026-12-15.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -165,6 +166,9 @@ articles.push(...decemberNinth.articles);
 const decemberTenth = decemberTenthContent({link});
 Object.assign(sources, decemberTenth.sources);
 articles.push(...decemberTenth.articles);
+const decemberFifteenth = decemberFifteenthContent({link});
+Object.assign(sources, decemberFifteenth.sources);
+articles.push(...decemberFifteenth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -307,6 +311,23 @@ for (const article of articles) {
   if (!decemberTenthRelated[article.slug]) continue;
   article.related = decemberTenthRelated[article.slug];
   article.modified = '2026-12-10';
+}
+const decemberFifteenthRelated = {
+  'noel-sans-alcool': ['chapon-roti-sans-vin-bouillon', 'noel-seul-soir-sans-alcool', 'huitres-boissons-sans-alcool'],
+  'soupe-champenoise-sans-alcool': ['mojito-clementine-sans-alcool', 'nouvel-an-sans-alcool-reveillon', 'punch-sans-alcool-20-personnes'],
+  'galette-des-rois-sans-rhum-frangipane': ['pate-crepes-sans-rhum-sans-biere', 'poires-pochees-sans-vin-epices', 'baba-sans-rhum-sirop-orange'],
+  'dry-january-2027-calendrier': ['dry-january-commencer-en-retard', 'apres-dry-january-fevrier', 'sober-curious-definition-sobriete-curieuse'],
+  'envie-de-boire-alcool-plan-soutien': ['hotel-minibar-deplacement-sans-alcool', 'noel-seul-soir-sans-alcool', 'parler-alcool-medecin-generaliste'],
+  'alcool-sommeil-reveils-nocturnes': ['alcool-jet-lag-avion', 'alcool-ronflements-apnee-sommeil', 'alcool-somnifere-deja-pris'],
+  'vin-petillant-desalcoolise-etiquette': ['vin-asthme-sulfites-gene-respiratoire', 'vin-honneur-sans-alcool-mariage', 'soupe-champenoise-sans-alcool'],
+  'alcool-fertilite-masculine-projet-enfant': ['alcool-erection-difficulte-apres-avoir-bu', 'parler-alcool-medecin-generaliste', 'reperes-alcool-2-verres-10-semaine'],
+  'gamma-gt-alcool-bilan-hepatique': ['ferritine-elevee-alcool-bilan-fer', 'alcool-vgm-eleve-prise-de-sang', 'alcool-steatose-hepatique-echographie'],
+  'parler-alcool-medecin-generaliste': ['tremblements-matin-alcool-manque', 'journal-consommation-alcool-pdf', 'premier-rendez-vous-csapa-alcool'],
+};
+for (const article of articles) {
+  if (!decemberFifteenthRelated[article.slug]) continue;
+  article.related = decemberFifteenthRelated[article.slug];
+  article.modified = '2026-12-15';
 }
 
 function head(title,description,path,type='article',dates={}){

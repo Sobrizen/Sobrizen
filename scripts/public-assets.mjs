@@ -47,7 +47,10 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-psoriasis-poussees.html","blog/alcool-steatose-hepatique-echographie.html","blog/alcool-apres-extraction-dents-sagesse.html",
 "blog/baba-sans-rhum-sirop-orange.html","blog/soupe-champenoise-sans-alcool.html","blog/carbonnade-flamande-sans-biere.html","blog/vinaigre-alcool-traces-etiquette.html",
 "blog/parler-alcool-medecin-generaliste.html","blog/noel-seul-soir-sans-alcool.html","blog/alcool-diarrhee-lendemain-soiree.html",
-"blog/alcool-vgm-eleve-prise-de-sang.html","blog/alcool-epilepsie-crise-soiree.html","blog/alcool-somnifere-deja-pris.html"
+"blog/alcool-vgm-eleve-prise-de-sang.html","blog/alcool-epilepsie-crise-soiree.html","blog/alcool-somnifere-deja-pris.html",
+"blog/chapon-roti-sans-vin-bouillon.html","blog/mojito-clementine-sans-alcool.html","blog/pate-crepes-sans-rhum-sans-biere.html",
+"blog/dry-january-commencer-en-retard.html","blog/hotel-minibar-deplacement-sans-alcool.html","blog/alcool-jet-lag-avion.html",
+"blog/vin-asthme-sulfites-gene-respiratoire.html","blog/alcool-erection-difficulte-apres-avoir-bu.html","blog/ferritine-elevee-alcool-bilan-fer.html","blog/tremblements-matin-alcool-manque.html"
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
