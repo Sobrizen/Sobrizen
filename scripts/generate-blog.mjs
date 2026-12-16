@@ -13,6 +13,7 @@ import {decemberEighthContent} from './blog-2026-12-08.mjs';
 import {decemberNinthContent} from './blog-2026-12-09.mjs';
 import {decemberTenthContent} from './blog-2026-12-10.mjs';
 import {decemberFifteenthContent} from './blog-2026-12-15.mjs';
+import {decemberSixteenthContent} from './blog-2026-12-16.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -169,6 +170,9 @@ articles.push(...decemberTenth.articles);
 const decemberFifteenth = decemberFifteenthContent({link});
 Object.assign(sources, decemberFifteenth.sources);
 articles.push(...decemberFifteenth.articles);
+const decemberSixteenth = decemberSixteenthContent({link});
+Object.assign(sources, decemberSixteenth.sources);
+articles.push(...decemberSixteenth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -328,6 +332,23 @@ for (const article of articles) {
   if (!decemberFifteenthRelated[article.slug]) continue;
   article.related = decemberFifteenthRelated[article.slug];
   article.modified = '2026-12-15';
+}
+const decemberSixteenthRelated = {
+  'remplacer-vin-rouge-sauce-sans-alcool': ['coq-au-vin-sans-vin-bouillon', 'carbonnade-flamande-sans-biere', 'sauce-poivre-vert-sans-cognac'],
+  'vin-chaud-sans-alcool-recette': ['lait-de-poule-sans-alcool-oeufs-cuits', 'sangria-sans-alcool-hiver-grenade', 'sirop-gingembre-maison-sans-alcool'],
+  'tiramisu-sans-alcool-sans-oeufs-crus': ['mousse-chocolat-sans-alcool-sans-oeufs', 'baba-sans-rhum-sirop-orange', 'sirop-imbibage-buche-sans-alcool'],
+  'dry-january-2027-calendrier': ['dry-january-2027-a-deux', 'dry-january-commencer-en-retard', 'apres-dry-january-fevrier'],
+  'alcool-cuisson-vin-chaud-flambage': ['extrait-vanille-contient-alcool', 'remplacer-vin-rouge-sauce-sans-alcool', 'sirop-imbibage-buche-sans-alcool'],
+  'alcool-medicaments-notice-pharmacien': ['alcool-metronidazole-flagyl', 'alcool-somnifere-deja-pris', 'alcool-avant-operation-consultation-anesthesie'],
+  'alcool-osteoporose-os-fractures': ['alcool-chute-personne-agee', 'alcool-menopause-bouffees-chaleur', 'parler-alcool-medecin-generaliste'],
+  'gueule-de-bois-lendemain': ['oreilles-sifflent-apres-concert', 'conduire-lendemain-soiree-alcool', 'anxiete-lendemain-alcool-hangxiety'],
+  'biere-sans-alcool-zero-etiquette': ['biere-sans-alcool-contient-gluten', 'sucre-boissons-sans-alcool-etiquette', 'vin-petillant-desalcoolise-etiquette'],
+  'alcool-reflux-remontees-acides-apres-repas': ['alcool-gastrite-douleur-estomac', 'alcool-diarrhee-lendemain-soiree', 'parler-alcool-medecin-generaliste'],
+};
+for (const article of articles) {
+  if (!decemberSixteenthRelated[article.slug]) continue;
+  article.related = decemberSixteenthRelated[article.slug];
+  article.modified = '2026-12-16';
 }
 
 function head(title,description,path,type='article',dates={}){

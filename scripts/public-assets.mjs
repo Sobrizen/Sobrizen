@@ -50,7 +50,17 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-vgm-eleve-prise-de-sang.html","blog/alcool-epilepsie-crise-soiree.html","blog/alcool-somnifere-deja-pris.html",
 "blog/chapon-roti-sans-vin-bouillon.html","blog/mojito-clementine-sans-alcool.html","blog/pate-crepes-sans-rhum-sans-biere.html",
 "blog/dry-january-commencer-en-retard.html","blog/hotel-minibar-deplacement-sans-alcool.html","blog/alcool-jet-lag-avion.html",
-"blog/vin-asthme-sulfites-gene-respiratoire.html","blog/alcool-erection-difficulte-apres-avoir-bu.html","blog/ferritine-elevee-alcool-bilan-fer.html","blog/tremblements-matin-alcool-manque.html"
+"blog/vin-asthme-sulfites-gene-respiratoire.html","blog/alcool-erection-difficulte-apres-avoir-bu.html","blog/ferritine-elevee-alcool-bilan-fer.html","blog/tremblements-matin-alcool-manque.html",
+"blog/coq-au-vin-sans-vin-bouillon.html",
+"blog/lait-de-poule-sans-alcool-oeufs-cuits.html",
+"blog/mousse-chocolat-sans-alcool-sans-oeufs.html",
+"blog/dry-january-2027-a-deux.html",
+"blog/extrait-vanille-contient-alcool.html",
+"blog/alcool-metronidazole-flagyl.html",
+"blog/alcool-chute-personne-agee.html",
+"blog/oreilles-sifflent-apres-concert.html",
+"blog/biere-sans-alcool-contient-gluten.html",
+"blog/alcool-gastrite-douleur-estomac.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
