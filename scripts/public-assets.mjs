@@ -61,6 +61,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/oreilles-sifflent-apres-concert.html",
 "blog/biere-sans-alcool-contient-gluten.html",
 "blog/alcool-gastrite-douleur-estomac.html",
+"blog/truffes-chocolat-sans-rhum.html",
+"blog/tarte-tatin-sans-calvados.html",
+"blog/confit-oignons-sans-vin-foie-gras.html",
+"blog/cidre-doux-sans-alcool-difference.html",
+"blog/restaurant-sauce-vin-commander-sans-alcool.html",
+"blog/apres-ski-sans-alcool-station.html",
+"blog/premier-rendez-vous-sans-alcool.html",
+"blog/alcool-a-velo-amende-permis.html",
+"blog/csapa-entourage-rendez-vous-sans-proche.html",
+"blog/alcool-et-aphtes-bouche-pique.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;

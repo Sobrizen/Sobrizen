@@ -14,6 +14,7 @@ import {decemberNinthContent} from './blog-2026-12-09.mjs';
 import {decemberTenthContent} from './blog-2026-12-10.mjs';
 import {decemberFifteenthContent} from './blog-2026-12-15.mjs';
 import {decemberSixteenthContent} from './blog-2026-12-16.mjs';
+import {decemberSeventeenthContent} from './blog-2026-12-17.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -173,6 +174,9 @@ articles.push(...decemberFifteenth.articles);
 const decemberSixteenth = decemberSixteenthContent({link});
 Object.assign(sources, decemberSixteenth.sources);
 articles.push(...decemberSixteenth.articles);
+const decemberSeventeenth = decemberSeventeenthContent({link});
+Object.assign(sources, decemberSeventeenth.sources);
+articles.push(...decemberSeventeenth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -349,6 +353,23 @@ for (const article of articles) {
   if (!decemberSixteenthRelated[article.slug]) continue;
   article.related = decemberSixteenthRelated[article.slug];
   article.modified = '2026-12-16';
+}
+const decemberSeventeenthRelated = {
+  'mousse-chocolat-sans-alcool-sans-oeufs': ['truffes-chocolat-sans-rhum', 'tiramisu-sans-alcool-sans-oeufs-crus', 'extrait-vanille-contient-alcool'],
+  'poires-pochees-sans-vin-epices': ['tarte-tatin-sans-calvados', 'galette-des-rois-sans-rhum-frangipane', 'sirop-imbibage-buche-sans-alcool'],
+  'plateau-fromages-boissons-sans-alcool': ['confit-oignons-sans-vin-foie-gras', 'huitres-boissons-sans-alcool', 'fondue-fromage-sans-vin-bouillon'],
+  'pate-crepes-sans-rhum-sans-biere': ['cidre-doux-sans-alcool-difference', 'galette-des-rois-sans-rhum-frangipane', 'tarte-tatin-sans-calvados'],
+  'alcool-cuisson-vin-chaud-flambage': ['restaurant-sauce-vin-commander-sans-alcool', 'extrait-vanille-contient-alcool', 'remplacer-vin-rouge-sauce-sans-alcool'],
+  'alcool-rechauffe-froid-hiver': ['apres-ski-sans-alcool-station', 'vin-chaud-sans-alcool-recette', 'lait-de-poule-sans-alcool-oeufs-cuits'],
+  'refuser-alcool-soiree-sans-se-justifier': ['premier-rendez-vous-sans-alcool', 'annoncer-arret-alcool-entourage', 'envie-de-boire-alcool-plan-soutien'],
+  'sam-conducteur-designe-retour-reveillon': ['alcool-a-velo-amende-permis', 'conduire-lendemain-soiree-alcool', 'ethylotest-jetable-electronique-difference'],
+  'premier-rendez-vous-csapa-alcool': ['csapa-entourage-rendez-vous-sans-proche', 'alcool-info-service-numero-appel-anonyme', 'parler-alcool-medecin-generaliste'],
+  'alcool-bouche-seche-lendemain': ['alcool-et-aphtes-bouche-pique', 'alcool-apres-extraction-dents-sagesse', 'gueule-de-bois-lendemain'],
+};
+for (const article of articles) {
+  if (!decemberSeventeenthRelated[article.slug]) continue;
+  article.related = decemberSeventeenthRelated[article.slug];
+  article.modified = '2026-12-17';
 }
 
 function head(title,description,path,type='article',dates={}){
