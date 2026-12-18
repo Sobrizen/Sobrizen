@@ -71,6 +71,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-a-velo-amende-permis.html",
 "blog/csapa-entourage-rendez-vous-sans-proche.html",
 "blog/alcool-et-aphtes-bouche-pique.html",
+"blog/risotto-champignons-sans-vin-blanc.html",
+"blog/pain-epices-sans-rhum-miel-orange.html",
+"blog/grog-sans-rhum-miel-citron.html",
+"blog/ginger-beer-contient-alcool-etiquette.html",
+"blog/que-boire-raclette-sans-alcool.html",
+"blog/quantite-boissons-sans-alcool-aperitif-dinatoire.html",
+"blog/dry-january-2027-premier-week-end.html",
+"blog/alcool-yeux-secs-lendemain.html",
+"blog/alcool-cystite-brulures-urinaires.html",
+"blog/alcool-dormir-apres-travail-de-nuit.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
