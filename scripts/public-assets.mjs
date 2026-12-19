@@ -81,6 +81,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-yeux-secs-lendemain.html",
 "blog/alcool-cystite-brulures-urinaires.html",
 "blog/alcool-dormir-apres-travail-de-nuit.html",
+"blog/moules-marinieres-sans-vin-blanc.html",
+"blog/boudin-blanc-pommes-sans-calvados.html",
+"blog/crepes-suzette-sans-alcool-orange.html",
+"blog/kefir-fruits-contient-alcool-etiquette.html",
+"blog/remplacer-mirin-sans-alcool.html",
+"blog/recevoir-proche-ne-boit-pas-noel.html",
+"blog/dry-january-biere-sans-alcool-envie-boire.html",
+"blog/alcool-vertiges-en-se-levant-lendemain.html",
+"blog/alcool-veille-prise-de-sang-a-jeun.html",
+"blog/alcool-paracetamol-lendemain-doliprane.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
