@@ -91,6 +91,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-vertiges-en-se-levant-lendemain.html",
 "blog/alcool-veille-prise-de-sang-a-jeun.html",
 "blog/alcool-paracetamol-lendemain-doliprane.html",
+"blog/saint-jacques-poireaux-sans-vin-blanc.html",
+"blog/beurre-blanc-sans-vin-citron.html",
+"blog/charlotte-poires-sans-alcool-verrines.html",
+"blog/sauce-soja-contient-alcool-etiquette.html",
+"blog/moscow-mule-sans-alcool-gingembre-citron-vert.html",
+"blog/anniversaire-adulte-sans-alcool-organisation.html",
+"blog/dry-january-2027-colocation.html",
+"blog/alcool-syndrome-premenstruel-journal.html",
+"blog/alcool-transaminases-asat-alat.html",
+"blog/alcool-cetirizine-antihistaminique.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
