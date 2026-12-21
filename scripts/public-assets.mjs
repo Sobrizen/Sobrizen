@@ -101,6 +101,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-syndrome-premenstruel-journal.html",
 "blog/alcool-transaminases-asat-alat.html",
 "blog/alcool-cetirizine-antihistaminique.html",
+"blog/trou-normand-sans-alcool-pomme-sorbet.html",
+"blog/sauce-orange-canard-sans-grand-marnier.html",
+"blog/margarita-sans-alcool-citron-vert-orange.html",
+"blog/ananas-roti-four-sans-rhum.html",
+"blog/chocolats-noel-contiennent-alcool-etiquette.html",
+"blog/vin-petillant-sans-alcool-conservation-apres-ouverture.html",
+"blog/dry-january-2027-horaires-decales.html",
+"blog/alcool-metformine-risque-acidose-lactique.html",
+"blog/biere-calcul-renal-hydratation.html",
+"blog/alcool-warfarine-coumadine-inr.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;

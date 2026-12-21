@@ -18,6 +18,7 @@ import {decemberSeventeenthContent} from './blog-2026-12-17.mjs';
 import {decemberEighteenthContent} from './blog-2026-12-18.mjs';
 import {decemberNineteenthContent} from './blog-2026-12-19.mjs';
 import {decemberTwentiethContent} from './blog-2026-12-20.mjs';
+import {decemberTwentyFirstContent} from './blog-2026-12-21.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -189,6 +190,9 @@ articles.push(...decemberNineteenth.articles);
 const decemberTwentieth = decemberTwentiethContent({link});
 Object.assign(sources, decemberTwentieth.sources);
 articles.push(...decemberTwentieth.articles);
+const decemberTwentyFirst = decemberTwentyFirstContent({link});
+Object.assign(sources, decemberTwentyFirst.sources);
+articles.push(...decemberTwentyFirst.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -433,6 +437,23 @@ for (const article of articles) {
   if (!decemberTwentiethRelated[article.slug]) continue;
   article.related = decemberTwentiethRelated[article.slug];
   article.modified = '2026-12-20';
+}
+const decemberTwentyFirstRelated = {
+  'cidre-doux-sans-alcool-difference': ['trou-normand-sans-alcool-pomme-sorbet', 'vin-chaud-sans-alcool-recette', 'biere-sans-alcool-zero-etiquette'],
+  'beurre-blanc-sans-vin-citron': ['sauce-orange-canard-sans-grand-marnier', 'saint-jacques-poireaux-sans-vin-blanc', 'remplacer-vin-rouge-sauce-sans-alcool'],
+  'moscow-mule-sans-alcool-gingembre-citron-vert': ['margarita-sans-alcool-citron-vert-orange', 'ginger-beer-contient-alcool-etiquette', 'sirop-gingembre-maison-sans-alcool'],
+  'poires-pochees-sans-vin-epices': ['ananas-roti-four-sans-rhum', 'charlotte-poires-sans-alcool-verrines', 'sirop-imbibage-buche-sans-alcool'],
+  'truffes-chocolat-sans-rhum': ['chocolats-noel-contiennent-alcool-etiquette', 'extrait-vanille-contient-alcool', 'mousse-chocolat-sans-alcool-sans-oeufs'],
+  'vin-petillant-desalcoolise-etiquette': ['vin-petillant-sans-alcool-conservation-apres-ouverture', 'soupe-champenoise-sans-alcool', 'huitres-boissons-sans-alcool'],
+  'alcool-dormir-apres-travail-de-nuit': ['dry-january-2027-horaires-decales', 'alcool-sommeil-reveils-nocturnes', 'ne-plus-boire-alcool-le-soir'],
+  'alcool-diabete-hypoglycemie-repas-fetes': ['alcool-metformine-risque-acidose-lactique', 'alcool-medicaments-notice-pharmacien', 'sucre-boissons-sans-alcool-etiquette'],
+  'alcool-cystite-brulures-urinaires': ['biere-calcul-renal-hydratation', 'alcool-bouche-seche-lendemain', 'parler-alcool-medecin-generaliste'],
+  'alcool-medicaments-notice-pharmacien': ['alcool-warfarine-coumadine-inr', 'alcool-metformine-risque-acidose-lactique', 'alcool-cetirizine-antihistaminique'],
+};
+for (const article of articles) {
+  if (!decemberTwentyFirstRelated[article.slug]) continue;
+  article.related = decemberTwentyFirstRelated[article.slug];
+  article.modified = '2026-12-21';
 }
 
 function head(title,description,path,type='article',dates={}){
