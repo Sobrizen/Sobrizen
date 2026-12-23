@@ -111,6 +111,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-metformine-risque-acidose-lactique.html",
 "blog/biere-calcul-renal-hydratation.html",
 "blog/alcool-warfarine-coumadine-inr.html",
+"blog/veloute-chataignes-sans-porto-celeri.html",
+"blog/sauce-morilles-sans-vin-jaune-creme.html",
+"blog/sables-noel-orange-sans-rhum.html",
+"blog/bellini-poire-sans-alcool.html",
+"blog/tonic-contient-alcool-gin-tonic-etiquette.html",
+"blog/commander-mocktail-sans-alcool-bar.html",
+"blog/dry-january-club-sport-troisieme-mi-temps.html",
+"blog/alcool-ibuprofene-risque-estomac-notice.html",
+"blog/alcool-sertraline-zoloft-notice.html",
+"blog/vin-nez-bouche-rhinite-alcool.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;

@@ -19,6 +19,7 @@ import {decemberEighteenthContent} from './blog-2026-12-18.mjs';
 import {decemberNineteenthContent} from './blog-2026-12-19.mjs';
 import {decemberTwentiethContent} from './blog-2026-12-20.mjs';
 import {decemberTwentyFirstContent} from './blog-2026-12-21.mjs';
+import {decemberTwentyThirdContent} from './blog-2026-12-23.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -193,6 +194,9 @@ articles.push(...decemberTwentieth.articles);
 const decemberTwentyFirst = decemberTwentyFirstContent({link});
 Object.assign(sources, decemberTwentyFirst.sources);
 articles.push(...decemberTwentyFirst.articles);
+const decemberTwentyThird = decemberTwentyThirdContent({link});
+Object.assign(sources, decemberTwentyThird.sources);
+articles.push(...decemberTwentyThird.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -454,6 +458,23 @@ for (const article of articles) {
   if (!decemberTwentyFirstRelated[article.slug]) continue;
   article.related = decemberTwentyFirstRelated[article.slug];
   article.modified = '2026-12-21';
+}
+const decemberTwentyThirdRelated = {
+  'noel-sans-alcool': ['veloute-chataignes-sans-porto-celeri', 'chapon-roti-sans-vin-bouillon', 'recevoir-proche-ne-boit-pas-noel'],
+  'chapon-roti-sans-vin-bouillon': ['sauce-morilles-sans-vin-jaune-creme', 'sauce-orange-canard-sans-grand-marnier', 'confit-oignons-sans-vin-foie-gras'],
+  'pain-epices-sans-rhum-miel-orange': ['sables-noel-orange-sans-rhum', 'galette-des-rois-sans-rhum-frangipane', 'extrait-vanille-contient-alcool'],
+  'soupe-champenoise-sans-alcool': ['bellini-poire-sans-alcool', 'vin-petillant-desalcoolise-etiquette', 'punch-sans-alcool-20-personnes'],
+  'ginger-beer-contient-alcool-etiquette': ['tonic-contient-alcool-gin-tonic-etiquette', 'moscow-mule-sans-alcool-gingembre-citron-vert', 'kefir-fruits-contient-alcool-etiquette'],
+  'bitters-cocktail-sans-alcool-etiquette': ['commander-mocktail-sans-alcool-bar', 'kombucha-contient-alcool', 'ginger-beer-contient-alcool-etiquette'],
+  'alcool-apres-sport-recuperation': ['dry-january-club-sport-troisieme-mi-temps', 'dry-january-2027-calendrier', 'refuser-alcool-soiree-sans-se-justifier'],
+  'alcool-paracetamol-lendemain-doliprane': ['alcool-ibuprofene-risque-estomac-notice', 'alcool-gastrite-douleur-estomac', 'alcool-medicaments-notice-pharmacien'],
+  'alcool-humeur-depression-en-parler': ['alcool-sertraline-zoloft-notice', 'parler-alcool-medecin-generaliste', 'journal-consommation-alcool-pdf'],
+  'vin-asthme-sulfites-gene-respiratoire': ['vin-nez-bouche-rhinite-alcool', 'vin-petillant-desalcoolise-etiquette', 'parler-alcool-medecin-generaliste'],
+};
+for (const article of articles) {
+  if (!decemberTwentyThirdRelated[article.slug]) continue;
+  article.related = decemberTwentyThirdRelated[article.slug];
+  article.modified = '2026-12-23';
 }
 
 function head(title,description,path,type='article',dates={}){
