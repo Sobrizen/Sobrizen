@@ -121,6 +121,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-ibuprofene-risque-estomac-notice.html",
 "blog/alcool-sertraline-zoloft-notice.html",
 "blog/vin-nez-bouche-rhinite-alcool.html",
+"blog/gambas-ail-citron-sans-flamber.html",
+"blog/sauce-airelles-orange-sans-vin.html",
+"blog/pavlova-agrumes-clementine-sans-alcool.html",
+"blog/shirley-temple-sans-alcool-grenadine.html",
+"blog/eau-fleur-oranger-alcool-etiquette.html",
+"blog/petillant-desalcoolise-brut-sucre-etiquette.html",
+"blog/quelle-boisson-sans-alcool-galette-rois.html",
+"blog/accord-mets-boissons-sans-alcool-restaurant.html",
+"blog/alcool-omeprazole-precautions-reflux.html",
+"blog/alcool-codeine-paracetamol-notice-vigilance.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
