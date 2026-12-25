@@ -21,6 +21,7 @@ import {decemberTwentiethContent} from './blog-2026-12-20.mjs';
 import {decemberTwentyFirstContent} from './blog-2026-12-21.mjs';
 import {decemberTwentyThirdContent} from './blog-2026-12-23.mjs';
 import {decemberTwentyFourthContent} from './blog-2026-12-24.mjs';
+import {decemberTwentyFifthContent} from './blog-2026-12-25.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -201,6 +202,9 @@ articles.push(...decemberTwentyThird.articles);
 const decemberTwentyFourth = decemberTwentyFourthContent({link});
 Object.assign(sources, decemberTwentyFourth.sources);
 articles.push(...decemberTwentyFourth.articles);
+const decemberTwentyFifth = decemberTwentyFifthContent({link});
+Object.assign(sources, decemberTwentyFifth.sources);
+articles.push(...decemberTwentyFifth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -496,6 +500,25 @@ for (const article of articles) {
   if (!decemberTwentyFourthRelated[article.slug]) continue;
   article.related = decemberTwentyFourthRelated[article.slug];
   article.modified = '2026-12-24';
+}
+
+const decemberTwentyFifthRelated = {
+  'chapon-roti-sans-vin-bouillon': 'parmentier-restes-dinde-sans-vin',
+  'beurre-blanc-sans-vin-citron': 'saumon-papillote-citron-sans-vin-blanc',
+  'poires-pochees-sans-vin-epices': 'poire-belle-helene-sans-alcool',
+  'aperitif-sans-alcool-recettes-faciles': 'mocktail-hibiscus-pomme-sans-alcool',
+  'shirley-temple-sans-alcool-grenadine': 'sirop-orgeat-contient-alcool-etiquette',
+  'vinaigre-alcool-traces-etiquette': 'sauce-worcestershire-alcool-vinaigre-etiquette',
+  'anniversaire-adulte-sans-alcool-organisation': 'dry-january-anniversaire-en-janvier',
+  'nouvel-an-sans-alcool-reveillon': 'reveillon-sans-alcool-chez-des-amis-quoi-apporter',
+  'alcool-medicaments-notice-pharmacien': 'alcool-lithium-teralithe-precautions',
+  'alcool-diarrhee-lendemain-soiree': 'alcool-loperamide-imodiumcaps-diarrhee',
+};
+for (const article of articles) {
+  const related = decemberTwentyFifthRelated[article.slug];
+  if (!related) continue;
+  article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
+  article.modified = '2026-12-25';
 }
 
 function head(title,description,path,type='article',dates={}){

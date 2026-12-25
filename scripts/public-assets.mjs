@@ -131,6 +131,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/accord-mets-boissons-sans-alcool-restaurant.html",
 "blog/alcool-omeprazole-precautions-reflux.html",
 "blog/alcool-codeine-paracetamol-notice-vigilance.html",
+"blog/parmentier-restes-dinde-sans-vin.html",
+"blog/saumon-papillote-citron-sans-vin-blanc.html",
+"blog/poire-belle-helene-sans-alcool.html",
+"blog/mocktail-hibiscus-pomme-sans-alcool.html",
+"blog/sirop-orgeat-contient-alcool-etiquette.html",
+"blog/sauce-worcestershire-alcool-vinaigre-etiquette.html",
+"blog/dry-january-anniversaire-en-janvier.html",
+"blog/reveillon-sans-alcool-chez-des-amis-quoi-apporter.html",
+"blog/alcool-lithium-teralithe-precautions.html",
+"blog/alcool-loperamide-imodiumcaps-diarrhee.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
