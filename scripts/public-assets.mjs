@@ -141,6 +141,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/reveillon-sans-alcool-chez-des-amis-quoi-apporter.html",
 "blog/alcool-lithium-teralithe-precautions.html",
 "blog/alcool-loperamide-imodiumcaps-diarrhee.html",
+"blog/soupe-oignon-gratinee-sans-vin-blanc.html",
+"blog/oeufs-facon-meurette-sans-vin-rouge.html",
+"blog/kouglof-sans-rhum-raisins-orange.html",
+"blog/virgin-mary-jus-tomate-sans-alcool.html",
+"blog/remplacer-vin-blanc-en-cuisine-sans-alcool.html",
+"blog/dry-january-groupe-whatsapp-soutien.html",
+"blog/dry-january-galette-des-rois-bureau.html",
+"blog/alcool-amlodipine-tension-vertiges.html",
+"blog/alcool-fertilite-feminine-essais-grossesse.html",
+"blog/sauna-apres-alcool-lendemain-soiree.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;

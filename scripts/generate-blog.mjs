@@ -22,6 +22,7 @@ import {decemberTwentyFirstContent} from './blog-2026-12-21.mjs';
 import {decemberTwentyThirdContent} from './blog-2026-12-23.mjs';
 import {decemberTwentyFourthContent} from './blog-2026-12-24.mjs';
 import {decemberTwentyFifthContent} from './blog-2026-12-25.mjs';
+import {decemberTwentySixthContent} from './blog-2026-12-26.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -205,6 +206,9 @@ articles.push(...decemberTwentyFourth.articles);
 const decemberTwentyFifth = decemberTwentyFifthContent({link});
 Object.assign(sources, decemberTwentyFifth.sources);
 articles.push(...decemberTwentyFifth.articles);
+const decemberTwentySixth = decemberTwentySixthContent({link});
+Object.assign(sources, decemberTwentySixth.sources);
+articles.push(...decemberTwentySixth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -519,6 +523,25 @@ for (const article of articles) {
   if (!related) continue;
   article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
   article.modified = '2026-12-25';
+}
+
+const decemberTwentySixthRelated = {
+  'veloute-chataignes-sans-porto-celeri': 'soupe-oignon-gratinee-sans-vin-blanc',
+  'remplacer-vin-rouge-sauce-sans-alcool': 'oeufs-facon-meurette-sans-vin-rouge',
+  'pain-epices-sans-rhum-miel-orange': 'kouglof-sans-rhum-raisins-orange',
+  'sauce-worcestershire-alcool-vinaigre-etiquette': 'virgin-mary-jus-tomate-sans-alcool',
+  'risotto-champignons-sans-vin-blanc': 'remplacer-vin-blanc-en-cuisine-sans-alcool',
+  'dry-january-2027-a-deux': 'dry-january-groupe-whatsapp-soutien',
+  'quelle-boisson-sans-alcool-galette-rois': 'dry-january-galette-des-rois-bureau',
+  'alcool-tension-arterielle-hypertension': 'alcool-amlodipine-tension-vertiges',
+  'alcool-fertilite-masculine-projet-enfant': 'alcool-fertilite-feminine-essais-grossesse',
+  'alcool-rechauffe-froid-hiver': 'sauna-apres-alcool-lendemain-soiree',
+};
+for (const article of articles) {
+  const related = decemberTwentySixthRelated[article.slug];
+  if (!related) continue;
+  article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
+  article.modified = '2026-12-26';
 }
 
 function head(title,description,path,type='article',dates={}){
