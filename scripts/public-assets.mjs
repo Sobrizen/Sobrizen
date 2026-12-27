@@ -151,6 +151,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/alcool-amlodipine-tension-vertiges.html",
 "blog/alcool-fertilite-feminine-essais-grossesse.html",
 "blog/sauna-apres-alcool-lendemain-soiree.html",
+"blog/blanquette-veau-sans-vin-blanc.html",
+"blog/boeuf-bourguignon-sans-vin-rouge-bouillon.html",
+"blog/gateau-nantais-sans-rhum-amande-citron.html",
+"blog/sauce-facon-madere-sans-alcool-bouillon.html",
+"blog/pina-colada-sans-alcool-ananas-coco.html",
+"blog/epoisses-fromage-marc-de-bourgogne-alcool.html",
+"blog/brunch-jour-an-sans-alcool-boissons.html",
+"blog/dry-january-liste-courses-boissons-sans-alcool.html",
+"blog/alcool-doxycycline-notice-antibiotique.html",
+"blog/alcool-vitamine-b9-folates-carence.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;

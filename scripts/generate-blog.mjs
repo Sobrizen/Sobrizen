@@ -23,6 +23,7 @@ import {decemberTwentyThirdContent} from './blog-2026-12-23.mjs';
 import {decemberTwentyFourthContent} from './blog-2026-12-24.mjs';
 import {decemberTwentyFifthContent} from './blog-2026-12-25.mjs';
 import {decemberTwentySixthContent} from './blog-2026-12-26.mjs';
+import {decemberTwentySeventhContent} from './blog-2026-12-27.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -209,6 +210,9 @@ articles.push(...decemberTwentyFifth.articles);
 const decemberTwentySixth = decemberTwentySixthContent({link});
 Object.assign(sources, decemberTwentySixth.sources);
 articles.push(...decemberTwentySixth.articles);
+const decemberTwentySeventh = decemberTwentySeventhContent({link});
+Object.assign(sources, decemberTwentySeventh.sources);
+articles.push(...decemberTwentySeventh.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -542,6 +546,25 @@ for (const article of articles) {
   if (!related) continue;
   article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
   article.modified = '2026-12-26';
+}
+
+const decemberTwentySeventhRelated = {
+  'remplacer-vin-blanc-en-cuisine-sans-alcool': 'blanquette-veau-sans-vin-blanc',
+  'carbonnade-flamande-sans-biere': 'boeuf-bourguignon-sans-vin-rouge-bouillon',
+  'baba-sans-rhum-sirop-orange': 'gateau-nantais-sans-rhum-amande-citron',
+  'sauce-poivre-vert-sans-cognac': 'sauce-facon-madere-sans-alcool-bouillon',
+  'ananas-roti-four-sans-rhum': 'pina-colada-sans-alcool-ananas-coco',
+  'plateau-fromages-boissons-sans-alcool': 'epoisses-fromage-marc-de-bourgogne-alcool',
+  'nouvel-an-sans-alcool-reveillon': 'brunch-jour-an-sans-alcool-boissons',
+  'dry-january-2027-premier-week-end': 'dry-january-liste-courses-boissons-sans-alcool',
+  'alcool-medicaments-notice-pharmacien': 'alcool-doxycycline-notice-antibiotique',
+  'alcool-vgm-eleve-prise-de-sang': 'alcool-vitamine-b9-folates-carence',
+};
+for (const article of articles) {
+  const related = decemberTwentySeventhRelated[article.slug];
+  if (!related) continue;
+  article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
+  article.modified = '2026-12-27';
 }
 
 function head(title,description,path,type='article',dates={}){
