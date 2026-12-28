@@ -24,6 +24,7 @@ import {decemberTwentyFourthContent} from './blog-2026-12-24.mjs';
 import {decemberTwentyFifthContent} from './blog-2026-12-25.mjs';
 import {decemberTwentySixthContent} from './blog-2026-12-26.mjs';
 import {decemberTwentySeventhContent} from './blog-2026-12-27.mjs';
+import {decemberTwentyEighthContent} from './blog-2026-12-28.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -213,6 +214,9 @@ articles.push(...decemberTwentySixth.articles);
 const decemberTwentySeventh = decemberTwentySeventhContent({link});
 Object.assign(sources, decemberTwentySeventh.sources);
 articles.push(...decemberTwentySeventh.articles);
+const decemberTwentyEighth = decemberTwentyEighthContent({link});
+Object.assign(sources, decemberTwentyEighth.sources);
+articles.push(...decemberTwentyEighth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -565,6 +569,25 @@ for (const article of articles) {
   if (!related) continue;
   article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
   article.modified = '2026-12-27';
+}
+
+const decemberTwentyEighthRelated = {
+  'boudin-blanc-pommes-sans-calvados': 'filet-mignon-pommes-sans-cidre-bouillon',
+  'pavlova-agrumes-clementine-sans-alcool': 'sabayon-orange-sans-alcool-bain-marie',
+  'charlotte-poires-sans-alcool-verrines': 'trifle-fruits-rouges-sans-alcool-verrines',
+  'brunch-jour-an-sans-alcool-boissons': 'mimosa-sans-alcool-orange-eau-petillante',
+  'gateau-nantais-sans-rhum-amande-citron': 'arome-rhum-contient-alcool-etiquette',
+  'sauce-soja-contient-alcool-etiquette': 'sauce-huitre-contient-alcool-etiquette',
+  'sam-conducteur-designe-retour-reveillon': 'rentrer-reveillon-sans-voiture-taxi-transport',
+  'dry-january-2027-calendrier': 'dry-january-verre-apres-minuit-nouvel-an',
+  'alcool-triglycerides-bilan-lipidique': 'alcool-isotretinoine-curacne-foie-prise-de-sang',
+  'alcool-et-aphtes-bouche-pique': 'alcool-saignement-gencives-gingivite-dentiste',
+};
+for (const article of articles) {
+  const related = decemberTwentyEighthRelated[article.slug];
+  if (!related) continue;
+  article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
+  article.modified = '2026-12-28';
 }
 
 function head(title,description,path,type='article',dates={}){
