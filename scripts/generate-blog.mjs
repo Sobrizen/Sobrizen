@@ -25,6 +25,7 @@ import {decemberTwentyFifthContent} from './blog-2026-12-25.mjs';
 import {decemberTwentySixthContent} from './blog-2026-12-26.mjs';
 import {decemberTwentySeventhContent} from './blog-2026-12-27.mjs';
 import {decemberTwentyEighthContent} from './blog-2026-12-28.mjs';
+import {decemberTwentyNinthContent} from './blog-2026-12-29.mjs';
 import {BLOG_RECENT_COUNT,BLOG_ARCHIVE_PAGE_SIZE,blogArchivePaths} from './public-assets.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url));
 const origin='https://www.sobrizen.com',published='2026-11-18';
@@ -217,6 +218,9 @@ articles.push(...decemberTwentySeventh.articles);
 const decemberTwentyEighth = decemberTwentyEighthContent({link});
 Object.assign(sources, decemberTwentyEighth.sources);
 articles.push(...decemberTwentyEighth.articles);
+const decemberTwentyNinth = decemberTwentyNinthContent({link});
+Object.assign(sources, decemberTwentyNinth.sources);
+articles.push(...decemberTwentyNinth.articles);
 const relatedGuides={
   'calendrier-sans-alcool-a-imprimer':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','compteur-jours-sans-alcool'],
   'calcul-economies-arret-alcool':['journal-consommation-alcool-pdf','calcul-verres-standard-alcool','application-suivi-consommation-alcool'],
@@ -588,6 +592,25 @@ for (const article of articles) {
   if (!related) continue;
   article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
   article.modified = '2026-12-28';
+}
+
+const decemberTwentyNinthRelated = {
+  'gambas-ail-citron-sans-flamber': 'bisque-crevettes-carcasses-sans-cognac',
+  'ananas-roti-four-sans-rhum': 'bananes-facon-flambees-sans-alcool-orange',
+  'kouglof-sans-rhum-raisins-orange': 'pain-perdu-brioche-sans-rhum-cannelle',
+  'galette-des-rois-sans-rhum-frangipane': 'pate-feuilletee-contient-alcool-etiquette',
+  'vin-petillant-desalcoolise-etiquette': 'jus-raisin-petillant-sans-alcool-etiquette',
+  'commander-mocktail-sans-alcool-bar': 'mocktail-virgin-difference-carte',
+  'nouvel-an-sans-alcool-reveillon': 'jeux-reveillon-sans-alcool-entre-amis',
+  'dry-january-groupe-whatsapp-soutien': 'aider-proche-dry-january-sans-faire-defi',
+  'alcool-ibuprofene-risque-estomac-notice': 'alcool-kardegic-75-aspirine-faible-dose',
+  'alcool-triglycerides-bilan-lipidique': 'alcool-cholesterol-hdl-bilan-lipidique',
+};
+for (const article of articles) {
+  const related = decemberTwentyNinthRelated[article.slug];
+  if (!related) continue;
+  article.related = [related, ...(article.related || []).filter(slug => slug !== related).slice(0, 2)];
+  article.modified = '2026-12-29';
 }
 
 function head(title,description,path,type='article',dates={}){

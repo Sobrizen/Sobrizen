@@ -171,6 +171,16 @@ const approvedAssets=["auth-feedback.mjs","auth-feedback.css","account-center.mj
 "blog/dry-january-verre-apres-minuit-nouvel-an.html",
 "blog/alcool-isotretinoine-curacne-foie-prise-de-sang.html",
 "blog/alcool-saignement-gencives-gingivite-dentiste.html",
+"blog/bisque-crevettes-carcasses-sans-cognac.html",
+"blog/bananes-facon-flambees-sans-alcool-orange.html",
+"blog/pain-perdu-brioche-sans-rhum-cannelle.html",
+"blog/pate-feuilletee-contient-alcool-etiquette.html",
+"blog/jus-raisin-petillant-sans-alcool-etiquette.html",
+"blog/mocktail-virgin-difference-carte.html",
+"blog/jeux-reveillon-sans-alcool-entre-amis.html",
+"blog/aider-proche-dry-january-sans-faire-defi.html",
+"blog/alcool-kardegic-75-aspirine-faible-dose.html",
+"blog/alcool-cholesterol-hdl-bilan-lipidique.html",
 ];
 
 const approvedArticleCount = approvedAssets.filter(asset => asset.startsWith('blog/') && asset.endsWith('.html')).length;
